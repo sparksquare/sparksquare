@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ZipAvailabilityChecker } from "@/components/zip-availability-checker";
@@ -47,7 +48,14 @@ async function ShopContent({ searchParams }: { searchParams: Promise<{ category?
           <p>Explore our available cattle, goats and beef selections. Find the right product, review its details and place your order online.</p>
         </section>
         <section className="catalogue-section store-page">
-          <aside className="shop-filter-panel">
+          <aside className="shop-filter-panel" aria-label="Shop search and filters">
+            <div className="shop-search-heading">
+              <div>
+                <p>Find your selection</p>
+                <h2>Search the store</h2>
+              </div>
+              <span><SlidersHorizontal size={16} /> Filters</span>
+            </div>
             <nav className="shop-categories" aria-label="Product categories">
             {categories.map(([label, category]) => {
               const href = category ? `/shop?category=${encodeURIComponent(category)}` : "/shop";
@@ -57,15 +65,25 @@ async function ShopContent({ searchParams }: { searchParams: Promise<{ category?
             </nav>
             <form className="shop-filter-form" action="/shop" method="get">
               {selectedCategory && <input type="hidden" name="category" value={selectedCategory} />}
-              <label>Search<input name="search" type="search" defaultValue={params.search || ""} placeholder="Name or category" /></label>
-              <div className="shop-price-range">
-                <label>Min<input name="min" type="number" min="0" step="1" defaultValue={params.min || ""} /></label>
-                <label>Max<input name="max" type="number" min="0" step="1" defaultValue={params.max || ""} /></label>
+              <label className="shop-search-field">
+                <span>Search</span>
+                <div><Search size={18} /><input name="search" type="search" defaultValue={params.search || ""} placeholder="Search name or category" /></div>
+              </label>
+              <div className="shop-price-field">
+                <span>Price range</span>
+                <div>
+                  <label><span>Min</span><input name="min" type="number" min="0" step="1" defaultValue={params.min || ""} placeholder="$0" /></label>
+                  <span className="shop-price-divider">–</span>
+                  <label><span>Max</span><input name="max" type="number" min="0" step="1" defaultValue={params.max || ""} placeholder="Any" /></label>
+                </div>
               </div>
-              <label>Sort<select name="sort" defaultValue={params.sort || "featured"}><option value="featured">Featured</option><option value="price-low">Price low-high</option><option value="price-high">Price high-low</option><option value="name">Name A-Z</option></select></label>
-              <button className="button green" type="submit">APPLY</button>
-              <Link className="shop-clear" href="/shop">Clear All</Link>
+              <label className="shop-sort-field">
+                <span>Sort by</span>
+                <select name="sort" defaultValue={params.sort || "featured"}><option value="featured">Featured</option><option value="price-low">Price low to high</option><option value="price-high">Price high to low</option><option value="name">Name A-Z</option></select>
+              </label>
+              <button className="shop-search-submit" type="submit"><Search size={18} /> Search</button>
             </form>
+            <Link className="shop-clear" href="/shop">Clear all filters</Link>
           </aside>
           <div className="catalogue-results">
             <div className="results-heading">
