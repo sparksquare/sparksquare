@@ -36,7 +36,7 @@ async function ProductDetail({ params }: { params: Promise<{ slug:string }> }) {
           <div className="detail-grid">
             <ProductGallery product={product} />
             <div className="detail-info"><p className="species">{product.category}</p><h1>{product.name}</h1><p className="detail-id">Product ID: {product.id.toUpperCase()}</p><div className="detail-price">{product.price ? `$${product.price.toLocaleString("en-US")}` : "Request a Quote"}{product.priceLabel && <small>{product.priceLabel}</small>}</div>
-              {beef ? <dl className="detail-specs"><div><dt>Hanging weight</dt><dd>{product.hangingWeight}</dd></div><div><dt>Packaged weight</dt><dd>{product.packagedWeight}</dd></div></dl> : <dl className="detail-specs"><div><dt>Breed</dt><dd>{product.breed}</dd></div><div><dt>Age</dt><dd>{product.age}</dd></div><div><dt>Gender</dt><dd>{product.sex}</dd></div><div><dt>Weight</dt><dd>{product.weight}</dd></div><div><dt>Identification</dt><dd>{product.identification}</dd></div></dl>}
+              {beef ? null : <dl className="detail-specs"><div><dt>Breed</dt><dd>{product.breed}</dd></div><div><dt>Age</dt><dd>{product.age}</dd></div><div><dt>Gender</dt><dd>{product.sex}</dd></div><div><dt>Weight</dt><dd>{product.weight}</dd></div><div><dt>Identification</dt><dd>{product.identification}</dd></div></dl>}
               <p className="detail-description">{product.description}</p>
               {beef && <div className="beef-info"><h3>Processing &amp; Packaging</h3><p>{product.processing}</p><p>Processing charges are not included unless confirmed in writing. Collection or delivery arrangements and costs are confirmed individually.</p></div>}
               <p className="location"><MapPin size={16} /> Texas, USA</p>

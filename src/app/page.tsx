@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ZipAvailabilityChecker } from "@/components/zip-availability-checker";
 import { businessConfig } from "@/lib/business-config";
+import { beefProducts } from "@/lib/products";
 
 const categories = [
   { name: "Cows & Cattle", href: "/shop?category=Cows", image: "/images/category-cattle.jpg", alt: "Cattle in a pasture" },
@@ -63,11 +64,23 @@ export default function Home() {
         </section>
 
         <section className="section inventory-section">
-          <div className="empty-inventory">
-            <p className="eyebrow">Current catalogue</p>
-            <h2>NEW LIVESTOCK ARRIVALS COMING SOON</h2>
-            <p>Contact our ranch for current availability.</p>
-            <Link className="button green" href="/contact">CONTACT THE RANCH</Link>
+          <div className="beef-home-heading">
+            <p className="eyebrow">Beef packages</p>
+            <h2>Fixed-Price Beef Packages</h2>
+          </div>
+          <div className="beef-home-grid">
+            {beefProducts.map((product) => (
+              <article className="beef-home-card" key={product.id}>
+                <Link className="beef-home-image" href={`/shop/${product.slug}`}>
+                  <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 760px) 100vw, 25vw" />
+                  <span className="representative-photo-label">Representative image</span>
+                </Link>
+                <p>{product.category}</p>
+                <h3><Link href={`/shop/${product.slug}`}>{product.name}</Link></h3>
+                <strong>${product.price?.toLocaleString("en-US")}</strong>
+                <Link className="button green" href={`/shop/${product.slug}`}>VIEW DETAILS</Link>
+              </article>
+            ))}
           </div>
         </section>
 

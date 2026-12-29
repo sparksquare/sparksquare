@@ -59,14 +59,35 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Terms agreement is required." }, { status: 400 });
     }
 
+    let databaseProducts: Array<{ id: string; name: string; category: string; slug: string; price: number | null; stock: number; availability: string }> | null = null;
+    if (url && serviceRole) {
+      const databaseSupabase = createClient(url, serviceRole, { auth: { persistSession: false } });
+      const { data, error } = await databaseSupabase
+        .from("products")
+        .select("id,name,category,slug,price,stock,availability")
+        .in("category", ["Half Beef", "Full Beef"]);
+      if (error) throw error;
+      databaseProducts = data as Array<{ id: string; name: string; category: string; slug: string; price: number | null; stock: number; availability: string }> | null;
+    }
+
     const validated = items.map((item) => {
       const product = products.find((candidate) => candidate.id === item.id);
       if (!product || product.availability !== "Available") throw new Error(`Product is unavailable: ${item.id}`);
       if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > product.stock) {
         throw new Error(`Invalid quantity for ${product.name}`);
       }
-      if (product.price === null) throw new Error(`Price is not configured for ${product.name}`);
-      return { product, quantity: item.quantity, unitPrice: product.price };
+      const databaseProduct = databaseProducts?.find((candidate) =>
+        candidate.id === item.id ||
+        candidate.name.toLowerCase() === product.name.toLowerCase() ||
+        candidate.slug === product.slug,
+      );
+      if (databaseProduct && databaseProduct.availability !== "Available") throw new Error(`Product is unavailable: ${item.id}`);
+      if (databaseProduct && (!Number.isInteger(databaseProduct.stock) || item.quantity > databaseProduct.stock)) {
+        throw new Error(`Invalid quantity for ${databaseProduct.name}`);
+      }
+      const unitPrice = databaseProduct?.price ?? product.price;
+      if (unitPrice === null || !Number.isFinite(unitPrice) || unitPrice < 0) throw new Error(`Price is not configured for ${product.name}`);
+      return { product: databaseProduct ? { ...product, name: databaseProduct.name, price: unitPrice } : product, quantity: item.quantity, unitPrice };
     });
 
     const subtotal = validated.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
