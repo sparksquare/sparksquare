@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Spark Square Farms SF emblem dark">
+  <rect x="13" y="13" width="102" height="102" rx="24" fill="#E9DFC9"/>
+  <path d="M13 37V13h24M115 37V13H91M13 91v24h24M115 91v24H91" fill="none" stroke="#754A2D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 28l3.6 7.4L75 39l-7.4 3.6L64 50l-3.6-7.4L53 39l7.4-3.6L64 28Z" fill="#BE9B59"/>
+  <path d="M38 72c0-14 9-24 26-24s26 10 26 24c0 13-10 22-26 22S38 85 38 72Z" fill="none" stroke="#173B2C" stroke-width="4"/>
+  <path d="M46 60c-7-6-13-5-17-1 7 1 10 5 12 11M82 60c7-6 13-5 17-1-7 1-10 5-12 11" fill="none" stroke="#754A2D" stroke-width="4" stroke-linecap="round"/>
+  <text x="64" y="79" text-anchor="middle" fill="#173B2C" font-family="Georgia,serif" font-size="29" font-weight="700" letter-spacing="-2">SF</text>
+</svg>
